@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Candy Rush — Cluster Slot Demo</title>
+  <meta name="description" content="A Sugar Rush–style cluster slot demo. Educational use only — no real money.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🍬</span>
+      <strong>Candy Rush</strong>
+      <small class="muted">demo · educational</small>
+    </div>
+    <div class="spacer"></div>
+    <a class="link" href="#" id="helpBtn">How it works</a>
+  </header>
+
+  <main class="wrap">
+    <section class="panel game">
+      <div class="hud">
+        <div class="row">
+          <div>Balance: <strong id="balance">₱0</strong></div>
+          <div>Bet: 
+            <button class="btn sm" id="betDown">−</button>
+            <strong id="bet">₱10</strong>
+            <button class="btn sm" id="betUp">+</button>
+          </div>
+          <div>Last Win: <strong id="win">₱0</strong></div>
+        </div>
+        <div class="row">
+          <div>Multipliers build on cells hit by clusters. Cascades continue until no more clusters.</div>
+        </div>
+      </div>
+
+      <div class="grid" id="grid" aria-label="7 by 7 grid"></div>
+
+      <div class="controls">
+        <button class="btn" id="spinBtn">SPIN</button>
+        <label class="toggle">
+          <input type="checkbox" id="autoSpin">
+          <span>Auto</span>
+        </label>
+        <button class="btn ghost" id="resetBtn">Reset</button>
+      </div>
+    </section>
+
+    <aside class="panel right">
+      <h3>Paytable</h3>
+      <div id="paytable"></div>
+      <hr/>
+      <h3>Log</h3>
+      <div id="log" class="log"></div>
+    </aside>
+  </main>
+
+  <dialog id="help">
+    <h2>How it works</h2>
+    <p>This is an educational prototype inspired by “cluster pays” slots (like Sugar Rush). It is <strong>not</strong> affiliated with any brand and uses fake credits. No real money, no payouts.</p>
+    <ul>
+      <li>Grid is <strong>7×7</strong>. A <strong>cluster</strong> is ≥5 touching (up/down/left/right) identical candies.</li>
+      <li>When a cluster clears, those cells gain a multiplier (<code>×2</code>, <code>×3</code>, …). Multipliers apply to future wins that land on those cells.</li>
+      <li>After removal, candies fall down and new ones drop from the top. This can chain multiple times (<em>cascades</em>).</li>
+      <li><strong>Payout</strong> (per cluster): sum of base value of the candy on each cleared cell × that cell’s multiplier.</li>
+      <li>Spin cost = your Bet. You pay once at the start; all cascades are part of that spin.</li>
+    </ul>
+    <button class="btn" id="closeHelp">Got it</button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
